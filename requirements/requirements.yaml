@@ -1,0 +1,40 @@
+software_requirements:
+  - id: REQ-011
+    title: Low Oxygen Alert
+    statement: >
+      The system shall generate a LOW oxygen alert when the measured oxygen
+      saturation is less than 90%.
+    verification: TEST-011
+    linked_risks:
+      - RISK-001
+    safety_relevance: medium
+    rationale: >-
+      Low oxygen saturation can indicate respiratory compromise. Prompt
+      notification supports timely clinical response in a real device context.
+
+  - id: REQ-012
+    title: High Temperature Alert
+    statement: >
+      The system shall generate a HIGH temperature alert when the measured
+      temperature is greater than or equal to 100.4°F.
+    verification: TEST-012
+    linked_risks:
+      - RISK-002
+    safety_relevance: medium
+    rationale: >-
+      Elevated temperature may indicate fever or infection. Early alerting
+      helps operators recognize a deteriorating condition.
+
+  - id: REQ-014
+    title: High Heart Rate Alert
+    statement: >
+      The system shall generate a HIGH heart-rate alert when the measured
+      heart rate is greater than or equal to 120 BPM.
+    verification: TEST-014
+    linked_risks:
+      - RISK-003
+    safety_relevance: high
+    rationale: >-
+      A sustained high heart rate can indicate patient distress. The alert
+      threshold is set at 120 BPM to capture significant tachycardia while
+      minimizing nuisance alerts.

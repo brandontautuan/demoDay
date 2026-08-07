@@ -1,0 +1,61 @@
+hazards_and_risks:
+  - id: HAZ-002
+    type: hazard
+    title: Failure to generate a high-heart-rate alert
+    description: >-
+      The alert engine fails to generate a HIGH heart-rate alert when the
+      patient's heart rate meets the required threshold.
+    potential_causes:
+      - Off-by-one boundary error in threshold comparison
+      - Incorrect configuration of alert threshold
+    linked_requirements:
+      - REQ-014
+
+  - id: RISK-003
+    type: risk
+    title: Missed High Heart Rate Condition
+    description: >-
+      A significant high-heart-rate condition may not be surfaced to the
+      operator because the required alert was not generated.
+    potential_effect: >-
+      The operator may not become aware of a patient whose heart rate has
+      crossed the clinically relevant threshold, delaying response.
+    severity: high
+    likelihood: medium
+    risk_control: >-
+      Implement and verify the high-heart-rate threshold comparison in
+      accordance with REQ-014. Add automated boundary-condition tests.
+    linked_requirements:
+      - REQ-014
+    linked_hazards:
+      - HAZ-002
+
+  - id: RISK-001
+    type: risk
+    title: Missed Low Oxygen Condition
+    description: >-
+      A low oxygen saturation condition may not be surfaced to the operator.
+    potential_effect: >-
+      The operator may not become aware of a patient with low oxygen saturation.
+    severity: high
+    likelihood: low
+    risk_control: >-
+      Implement and verify the low-oxygen threshold comparison in accordance
+      with REQ-011.
+    linked_requirements:
+      - REQ-011
+
+  - id: RISK-002
+    type: risk
+    title: Missed High Temperature Condition
+    description: >-
+      A high temperature condition may not be surfaced to the operator.
+    potential_effect: >-
+      The operator may not become aware of a patient with elevated temperature.
+    severity: medium
+    likelihood: low
+    risk_control: >-
+      Implement and verify the high-temperature threshold comparison in
+      accordance with REQ-012.
+    linked_requirements:
+      - REQ-012

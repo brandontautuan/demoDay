@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Requirements — Patient Monitoring Simulation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="disclaimer-banner">
+    Patient Monitoring Simulation — Not for Clinical Use
+  </div>
+
+  <main class="viewer-page">
+    <h1>Software Requirements</h1>
+    <p class="subtitle">Fictional requirements for demonstration only.</p>
+
+    <article class="card">
+      <span class="id-tag">REQ-014</span>
+      <h2>High Heart Rate Alert</h2>
+      <dl>
+        <dt>Statement</dt>
+        <dd>
+          The system shall generate a HIGH heart-rate alert when the measured
+          heart rate is greater than or equal to 120 BPM.
+        </dd>
+
+        <dt>Verification</dt>
+        <dd>TEST-014 — High Heart Rate boundary condition</dd>
+
+        <dt>Linked Risk</dt>
+        <dd>RISK-003 — Missed High Heart Rate Condition</dd>
+
+        <dt>Safety Relevance</dt>
+        <dd>High</dd>
+
+        <dt>Rationale</dt>
+        <dd>
+          A sustained high heart rate can indicate patient distress. The alert
+          threshold is set at 120 BPM to capture significant tachycardia while
+          minimizing nuisance alerts.
+        </dd>
+      </dl>
+    </article>
+
+    <article class="card">
+      <span class="id-tag">REQ-011</span>
+      <h2>Low Oxygen Alert</h2>
+      <dl>
+        <dt>Statement</dt>
+        <dd>
+          The system shall generate a LOW oxygen alert when the measured oxygen
+          saturation is less than 90%.
+        </dd>
+        <dt>Verification</dt>
+        <dd>TEST-011</dd>
+        <dt>Linked Risk</dt>
+        <dd>RISK-001</dd>
+      </dl>
+    </article>
+
+    <article class="card">
+      <span class="id-tag">REQ-012</span>
+      <h2>High Temperature Alert</h2>
+      <dl>
+        <dt>Statement</dt>
+        <dd>
+          The system shall generate a HIGH temperature alert when the measured
+          temperature is greater than or equal to 100.4°F.
+        </dd>
+        <dt>Verification</dt>
+        <dd>TEST-012</dd>
+        <dt>Linked Risk</dt>
+        <dd>RISK-002</dd>
+      </dl>
+    </article>
+
+    <a href="index.html" class="back-link">← Back to monitor</a>
+  </main>
+</body>
+</html>

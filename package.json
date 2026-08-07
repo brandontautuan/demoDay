@@ -1,0 +1,17 @@
+{
+  "name": "demo-day-patient-monitor",
+  "version": "1.0.0",
+  "description": "Fictional patient vital-sign monitoring simulation for demonstration only.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/static-server.js",
+    "test": "node --test tests/**/*.test.js",
+    "test:boundary": "node --test tests/alert-engine.test.js",
+    "reset-demo": "bash reset-demo.sh"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true,
+  "license": "MIT"
+}

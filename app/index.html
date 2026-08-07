@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Monitoring Simulation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="disclaimer-banner">
+    Patient Monitoring Simulation — Not for Clinical Use
+  </div>
+
+  <main class="monitor">
+    <header class="monitor-header">
+      <div>
+        <h1>Patient Monitor</h1>
+        <p class="subtitle">Fictional telemetry dashboard</p>
+      </div>
+      <div class="patient-id">
+        <span class="label">Patient</span>
+        <span class="value">Demo Patient 01</span>
+      </div>
+    </header>
+
+    <section class="status-panel" id="statusPanel" data-status="normal">
+      <div class="status-content">
+        <span class="status-label">Status</span>
+        <span class="status-value" id="statusValue">NORMAL</span>
+      </div>
+    </section>
+
+    <section class="vitals-grid">
+      <article class="vital-card" id="heartRateCard">
+        <div class="vital-header">
+          <span class="vital-name">Heart Rate</span>
+          <span class="vital-unit">BPM</span>
+        </div>
+        <div class="vital-value" id="heartRateValue">80</div>
+        <div class="waveform" id="heartRateWaveform" aria-hidden="true">
+          <svg viewBox="0 0 300 60" preserveAspectRatio="none">
+            <path id="ecgPath" d="M0,30 L300,30" />
+          </svg>
+        </div>
+      </article>
+
+      <article class="vital-card">
+        <div class="vital-header">
+          <span class="vital-name">Oxygen Saturation</span>
+          <span class="vital-unit">%</span>
+        </div>
+        <div class="vital-value" id="spo2Value">98</div>
+      </article>
+
+      <article class="vital-card">
+        <div class="vital-header">
+          <span class="vital-name">Temperature</span>
+          <span class="vital-unit">°F</span>
+        </div>
+        <div class="vital-value" id="temperatureValue">98.6</div>
+      </article>
+    </section>
+
+    <section class="controls">
+      <h2>Demo Controls</h2>
+
+      <div class="control-row">
+        <label for="heartRateSlider">Heart Rate</label>
+        <input
+          id="heartRateSlider"
+          type="range"
+          min="60"
+          max="160"
+          value="80"
+          step="1"
+          aria-label="Heart rate slider"
+        />
+        <output id="heartRateOutput" for="heartRateSlider">80 BPM</output>
+      </div>
+
+      <div class="preset-buttons">
+        <button data-preset="NORMAL_PATIENT" class="preset">Normal — 80 BPM</button>
+        <button data-preset="BOUNDARY_CONDITION" class="preset highlight">Boundary — 120 BPM</button>
+        <button data-preset="HIGH_HEART_RATE" class="preset">High — 130 BPM</button>
+        <button data-preset="LOW_OXYGEN" class="preset">Low Oxygen</button>
+        <button id="resetButton" class="preset reset">Reset</button>
+      </div>
+
+      <div class="timestamp">
+        Last updated: <time id="lastUpdated">—</time>
+      </div>
+    </section>
+
+    <footer class="monitor-footer">
+      <a href="requirements-viewer.html" class="footer-link">View Requirements</a>
+      <span class="separator">•</span>
+      <a href="risks-viewer.html" class="footer-link">View Risks</a>
+    </footer>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
